@@ -4,6 +4,7 @@ import { Pressable, Text } from 'react-native';
 import { track } from '@/kit/analytics';
 import { PaywallSheet } from '@/kit/Paywall';
 import { usePremium } from '@/kit/premium';
+import { spoken } from '@/kit/spoken';
 import { useTheme } from '@/kit/theme';
 import { Button, Field, Muted, Note, Row, Screen, Section, Stack, Strong } from '@/kit/ui';
 import { RARITY_LABEL, searchLibrary, type LibPlant } from '@/domain/library';
@@ -44,7 +45,7 @@ export default function NewPlant() {
         <Field label="What kind of plant?" value={q} onChangeText={setQ} placeholder="Search: pothos, monstera, basil…" testID="plant-search" />
         <Stack gap={6}>
           {results.map(({ plant: p, locked }) => (
-            <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={`${p.name}, ${RARITY_LABEL[p.rarity]}${locked ? ', Premium' : ''}`} onPress={() => choose(p, locked)} testID={`lib-${p.id}`} style={{ padding: 12, borderRadius: radius, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, opacity: locked ? 0.6 : 1 }}>
+            <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={spoken(p.name, `${p.latin} · ${RARITY_LABEL[p.rarity]}`, locked && 'Premium')} onPress={() => choose(p, locked)} testID={`lib-${p.id}`} style={{ padding: 12, borderRadius: radius, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, opacity: locked ? 0.6 : 1 }}>
               <Row gap={10}>
                 <Text style={{ fontSize: 24 }}>{p.emoji}</Text>
                 <Stack gap={0} style={{ flex: 1 }}>
