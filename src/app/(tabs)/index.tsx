@@ -5,6 +5,7 @@ import { AdBanner } from '@/kit/ads';
 import { todayKey } from '@/kit/dates';
 import { PaywallSheet } from '@/kit/Paywall';
 import { usePremium } from '@/kit/premium';
+import { spoken } from '@/kit/spoken';
 import { useTheme } from '@/kit/theme';
 import { Body, Button, Card, EmptyState, H1, Muted, ProgressBar, Row, Screen, Stack, Strong } from '@/kit/ui';
 import { dueIn, GEMS, health } from '@/domain/plants';
@@ -50,7 +51,7 @@ export default function Garden() {
               const d = dueIn(p, 'water', today);
               const h = health(p, today);
               return (
-                <Card key={p.id} onPress={() => router.push(`/plant/${p.id}`)} testID={`plant-${p.nickname}`} accessibilityLabel={`${p.nickname}, ${dueText(d)}, health ${h} percent`}>
+                <Card key={p.id} onPress={() => router.push(`/plant/${p.id}`)} testID={`plant-${p.nickname}`} accessibilityLabel={spoken(p.nickname, `${p.type} · ${dueText(d)}`, `Health ${h}%`)}>
                   <Row gap={12}>
                     <Text style={{ fontSize: 40 }}>{h === 0 ? '🥀' : p.emoji}</Text>
                     <Stack gap={4} style={{ flex: 1 }}>
