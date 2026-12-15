@@ -33,7 +33,7 @@ export default function NewPlant() {
     const e = plantError(input);
     if (e) return setErr(e);
     const lib = pick && pick !== 'other' ? pick : null;
-    const id = useGarden.getState().add({ ...input, type: lib?.name ?? 'Other', emoji: lib?.emoji ?? '🪴', libraryId: lib?.id, winterWaterEvery: lib?.winterWaterEvery });
+    const id = useGarden.getState().add({ ...input, type: lib?.name ?? 'Other', emoji: lib?.emoji ?? '🌿', libraryId: lib?.id, winterWaterEvery: lib?.winterWaterEvery });
     track('core_action_completed', { what: 'plant_added', rarity: lib?.rarity ?? 'other' });
     router.replace(`/plant/${id}`);
   };
@@ -63,7 +63,7 @@ export default function NewPlant() {
   }
   return (
     <Screen edges={['bottom']} testID="plant-new" footer={<Button title="Add to my garden" onPress={save} testID="plant-save" />}>
-      <Strong>{pick === 'other' ? '🪴 Your own plant' : `${pick.emoji} ${pick.name}`}</Strong>
+      <Strong>{pick === 'other' ? '🌿 Your own plant' : `${pick.emoji} ${pick.name}`}</Strong>
       {pick !== 'other' ? <Muted>{pick.personality}</Muted> : null}
       <Field label="Nickname" value={nickname} onChangeText={(t) => { setNickname(t); setErr(null); }} placeholder="e.g. Cyphicus" maxLength={24} testID="plant-name" />
       <Section title="Care rhythm (adjust to your home)">

@@ -29,7 +29,7 @@ function Shell() {
             cta="Add my first plant"
             onDone={() => usePrefs.getState().setOnboarded()}
             steps={[
-              { title: 'Every plant, its own profile', body: 'Give each plant a name and a care schedule. Thirsty reminds you when someone needs a drink.', art: <Art>🪴</Art> },
+              { title: 'Every plant, its own profile', body: 'Give each plant a name and a care schedule. Thirsty reminds you when someone needs a drink.', art: <Art>🌿</Art> },
               { title: 'One tap: watered', body: 'Log care in a tap, earn gems, and watch for milestones like a first new leaf.', art: <Art>💧</Art> },
               { title: 'Drama included', body: "Forget for too long and your plant's in-app health hits zero. Don't worry: you can always bring it back.", art: <Art>🎻</Art> },
             ]}

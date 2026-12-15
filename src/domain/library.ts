@@ -40,7 +40,7 @@ export const RARITY_LABEL: Record<Rarity, string> = { common: 'Common', uncommon
 const LEAGUES = [
   { min: 0, name: 'Seedling', emoji: '🌱' },
   { min: 5, name: 'Sprout', emoji: '🌿' },
-  { min: 15, name: 'Gardener', emoji: '🪴' },
+  { min: 15, name: 'Gardener', emoji: '🌿' },
   { min: 35, name: 'Botanist', emoji: '🔬' },
   { min: 70, name: 'Collector', emoji: '💎' },
   { min: 140, name: 'Legend', emoji: '👑' },
