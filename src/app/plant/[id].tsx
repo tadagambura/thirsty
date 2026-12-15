@@ -14,6 +14,7 @@ import { useState } from 'react';
 import cardsRaw from '@/content/cards.json';
 
 const cards = (cardsRaw as CardPack).cards;
+import { GrowthPhotos } from '@/components/GrowthPhotos';
 import { useCare } from '@/components/useWater';
 import { useGarden } from '@/state/garden';
 
@@ -120,6 +121,8 @@ export default function PlantScreen() {
         </Stack>
       </Sheet>
 
+      <GrowthPhotos plant={p} />
+
       <Section title="Milestones">
         {ms.map((m) => (
           <Row key={m.id} gap={10}>
@@ -148,7 +151,7 @@ export default function PlantScreen() {
         title="Remove plant"
         variant="danger"
         onPress={async () => {
-          if (!(await confirm({ title: `Remove ${p.nickname}?`, confirmLabel: 'Remove', destructive: true }))) return;
+          if (!(await confirm({ title: `Remove ${p.nickname}?`, body: p.photos?.length ? 'Its growth photos will be deleted too.' : undefined, confirmLabel: 'Remove', destructive: true }))) return;
           const removed = useGarden.getState().remove(p.id);
           router.back();
           toast('Plant removed.', { actionLabel: 'Undo', onAction: () => removed && useGarden.getState().restore(removed) });

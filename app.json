@@ -23,7 +23,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 2
+      "versionCode": 3
     },
     "web": {
       "output": "single",
@@ -51,6 +51,14 @@
         "expo-notifications",
         {
           "color": "#2E7D32"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose photos of your plants to see how they grow. We never get a copy.",
+          "cameraPermission": "Take photos of your plants to see how they grow. We never get a copy.",
+          "microphonePermission": false
         }
       ]
     ],
