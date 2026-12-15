@@ -69,7 +69,7 @@ export default function PlantScreen() {
             <Body>{`💧 Every ${intervalFor(p, 'water', today)} days${isWinter(today) ? ' (winter rhythm)' : ''}. Check the compost first.`}</Body>
             <Body>{`🍽️ ${lib.feedWhat}`}</Body>
             <Body>{`💨 Humidity: ${lib.humidity} · 🌡️ ${lib.temperature}`}</Body>
-            <Body>{`🪴 ${lib.soil}`}</Body>
+            <Body>{`🌿 ${lib.soil}`}</Body>
             {lib.toxicToPets ? <Note tone="warning">Toxic to cats and dogs. Keep it out of reach of pets.</Note> : null}
             <Muted>{`Source: ${lib.source.name}`}</Muted>
           </Card>
@@ -139,7 +139,7 @@ export default function PlantScreen() {
               celebrate({ scene: 'leaf', emoji: '🍃', title: 'Ta-da!', body: `${p.nickname} does a victory dance as the leaf unfurls.` });
             }}
           />
-          <Button small variant="secondary" title="Repotted 🪴" onPress={() => { useGarden.getState().event(p.id, 'repotted'); toast(`${p.nickname} has a new home.`); }} />
+          <Button small variant="secondary" title="Repotted 🌿" onPress={() => { useGarden.getState().event(p.id, 'repotted'); toast(`${p.nickname} has a new home.`); }} />
           <Button small variant="ghost" title="Share" icon="share-outline" onPress={() => shareText(`${p.emoji} ${p.nickname} and I have been together since ${formatDay(p.adopted)}. Kept alive with Thirsty.`, 'plant')} />
         </Row>
       </Section>
