@@ -21,6 +21,9 @@ export type CareKind = 'water' | 'feed';
 export type Care = { day: DayKey; kind: CareKind };
 export type Event = { day: DayKey; kind: 'new-leaf' | 'repotted' };
 
+/** One growth photo. `file` is a name inside the app's photo folder, never a full path (those change). */
+export type Photo = { id: string; day: DayKey; file: string };
+
 export type Plant = {
   id: string;
   nickname: string;
@@ -37,6 +40,7 @@ export type Plant = {
   care: Care[];
   events: Event[];
   revivedOn?: DayKey;
+  photos?: Photo[];
 };
 
 export function lastCare(p: Plant, kind: CareKind): DayKey | null {
@@ -76,11 +80,32 @@ export function overWatering(p: Plant, today: DayKey): boolean {
   return !!last && diffDays(last, today) < Math.max(1, Math.floor(p.waterEvery / 3));
 }
 
-export const GEMS = { onTime: 2, late: 1, milestone: 5, reviveCost: 10, freezeCost: 6 };
+export const GEMS = { onTime: 2, late: 1, milestone: 5, photo: 2, reviveCost: 10, freezeCost: 6 };
 
 /** Gems for a care action: on-time care earns more, but late care still earns something. */
 export function gemsFor(p: Plant, kind: CareKind, today: DayKey): number {
   return dueIn(p, kind, today) >= -1 ? GEMS.onTime : GEMS.late;
+}
+
+/** Free growth photos per plant. Premium: as many as you like, and the time-lapse. */
+export const FREE_PHOTOS = 3;
+const PHOTO_EVERY = 30;
+
+/** Oldest first; photos from the same day keep the order they were added in. */
+export function photoTimeline(p: Plant): Photo[] {
+  return [...(p.photos ?? [])].sort((a, b) => a.day.localeCompare(b.day));
+}
+
+/** A month since the last photo (or none yet). */
+export function photoDue(p: Plant, today: DayKey): boolean {
+  const last = photoTimeline(p).at(-1);
+  return !last || diffDays(last.day, today) >= PHOTO_EVERY;
+}
+
+/** Photos earn gems at most once a week per plant, so snapping away can't farm them. */
+export function photoGems(p: Plant, today: DayKey): number {
+  const last = photoTimeline(p).at(-1);
+  return !last || diffDays(last.day, today) >= 7 ? GEMS.photo : 0;
 }
 
 export type Milestone = { id: string; label: string; emoji: string; reached: DayKey | null };

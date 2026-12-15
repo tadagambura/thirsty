@@ -7,9 +7,11 @@ import { FirstRun, IntroEmoji } from '@/kit/Intro';
 import { prefsStore } from '@/kit/prefs';
 import { KitRoot } from '@/kit/Root';
 import { useTheme } from '@/kit/theme';
+import { tidyPhotos } from '@/components/photos';
 import { brand } from '@/brand';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+tidyPhotos();
 const usePrefs = prefsStore('thirsty', 9);
 
 function Shell() {

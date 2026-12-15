@@ -39,7 +39,7 @@ export const brand: Brand = {
     danger: '#FF8A80',
     focus: '#81C784',
   },
-  premiumPerks: ['Every plant in the library, rare and legendary too (free has the 20 most common)', 'Unlimited plants (free has 20)', 'Growth photo portfolio and time-lapse as it launches', 'Cloud photo backup as it launches', 'No ads, ever'],
+  premiumPerks: ['Every plant in the library, rare and legendary too (free has the 20 most common)', 'Unlimited plants (free has 20)', 'Unlimited growth photos and time-lapse (free has 3 photos per plant)', 'Cloud photo backup as it launches', 'No ads, ever'],
   privacyUrl: 'https://kaoticchainz.com/privacy',
   termsUrl: 'https://kaoticchainz.com/terms',
   supportEmail: 'hello@kaoticchainz.com',
